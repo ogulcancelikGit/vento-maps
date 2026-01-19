@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vento Mağazaları</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        .store-card {
+            background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .store-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(41, 128, 185, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .store-card:hover::before {
+            opacity: 1;
+        }
+        
+        .store-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-color: #3498db;
+        }
+        
+        .store-card:active {
+            transform: translateY(-2px);
+        }
+        
+        .store-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .store-name::before {
+            content: "📍";
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        .store-type {
+            color: #95a5a6;
+            font-size: 13px;
+            margin-left: 34px;
+            font-style: italic;
+        }
+        
+        .arrow {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #3498db;
+            font-size: 24px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .footer p {
+            color: #7f8c8d;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .footer p:first-child {
+            margin-bottom: 3px;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .store-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>VENTO</h1>
+        </div>
+        
+        <!-- Mağaza 1 - Deluxe -->
+        <div class="store-card" onclick="openMap('deluxe')">
+            <div class="store-name">
+                Vento Deluxe
+                <span class="arrow">→</span>
+            </div>
+            <div class="store-type">Leather & Fur - Кожа и Меха</div>
+        </div>
+        
+        <!-- Mağaza 2 - Roma -->
+        <div class="store-card" onclick="openMap('roma')">
+            <div class="store-name">
+                Vento Roma
+                <span class="arrow">→</span>
+            </div>
+            <div class="store-type">Leather & Fur - Кожа и Меха</div>
+        </div>
+        
+        <div class="footer">
+            <p>Happy shopping</p>
+            <p>Приятных покупок</p>
+        </div>
+    </div>
+    
+    <script>
+        // Mağaza lokasyonları
+        const locations = {
+            deluxe: {
+                // Vento Deluxe - Antalya merkez
+                url: 'https://www.google.com/maps/dir/?api=1&destination=36.62602777491233,31.763458387916227'
+            },
+            roma: {
+                // Vento Roma
+                url: 'https://www.google.com/maps/dir/?api=1&destination=36.798897967773215,31.40098627567931'
+            }
+        };
+        
+        function openMap(storeId) {
+            const location = locations[storeId];
+            if (location) {
+                window.location.href = location.url;
+            }
+        }
+    </script>
+</body>
+</html>
